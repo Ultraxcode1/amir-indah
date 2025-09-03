@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Amir & Sari</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Loading...</div>
+    </div>
+
+    <!-- Snow Container -->
+    <div id="snowContainer"></div>
+
+    <!-- Cover Invitation -->
+    <div class="cover-invitation" id="coverInvitation">
+        <div class="cover-content">
+            <div class="cover-subtitle" data-aos="fade-down" data-aos-delay="500">The Wedding Of</div>
+            <h1 class="cover-names" data-aos="zoom-in" data-aos-delay="800">Amir & Sari</h1>
+            <div class="cover-date" data-aos="fade-up" data-aos-delay="1100">Sabtu, 15 Juli 2025</div>
+            <div class="cover-guest" data-aos="fade-up" data-aos-delay="1400">
+                Kepada yth :<br>
+                <strong>Tamu Undangan</strong>
+            </div>
+            <button class="btn-open" data-aos="fade-up" data-aos-delay="1700" onclick="openInvitation()">
+                <i class="fas fa-envelope-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Wedding Content -->
+    <div class="wedding-content" id="weddingContent">
+        
+        <!-- Our Wedding Section -->
+        <section class="wedding-section our-wedding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Our</h2>
+                    <h2 style="margin-top: -2rem;">WEDDING</h2>
+                </div>
+                
+                <div class="bismillah" data-aos="fade-up" data-aos-delay="200">
+                    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+                </div>
+                
+                <div class="wedding-invitation" data-aos="fade-up" data-aos-delay="400">
+                    <p><strong>Assalamu'alaikum Warahmatullahi Wabarakatuh</strong></p>
+                    <p>Dengan memohon rahmat dan ridho Allah SWT, Kami Mengundang Bapak/Ibu/Saudara/i, untuk menghadiri acara pernikahan kami.</p>
+                </div>
+
+                <div class="quran-ayah" data-aos="fade-up" data-aos-delay="600">
+                    <div class="ayah-arabic">
+                        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+                    </div>
+                    <div class="ayah-translation">
+                        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."
+                    </div>
+                    <div class="ayah-reference">- QS. Ar-Rum: 21 -</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section class="wedding-section photo-gallery">
+            <div class="container-fluid">
+                <div class="gallery-masonry">
+                    <div class="gallery-photo" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="gallery-photo" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="gallery-photo" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="gallery-photo" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="gallery-photo" data-aos="fade-up" data-aos-delay="500">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bride Section -->
+        <section class="wedding-section couple-section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>THE BRIDE</h2>
+                </div>
+                
+                <div class="couple-wrapper">
+                    <!-- Bride -->
+                    <div class="bride-info" data-aos="fade-right">
+                        <div class="couple-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="couple-name">Sari</h3>
+                        <p class="couple-fullname">Sari Dewi Permatasari, S.Pd</p>
+                        <p class="couple-parents">
+                            Putri Kedua dari<br>
+                            Bapak Ahmad Wijaya dan<br>
+                            Ibu Siti Aminah
+                        </p>
+                        <a href="https://instagram.com/sari_dewi" class="couple-instagram">
+                            <i class="fab fa-instagram"></i> @Sari_Dewi
+                        </a>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="couple-divider" data-aos="fade-up"></div>
+
+                    <!-- Groom -->
+                    <div class="groom-info" data-aos="fade-left">
+                        <div class="couple-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="couple-name">Amir</h3>
+                        <p class="couple-fullname">Amir Hakim Prasetyo, S.Kom</p>
+                        <p class="couple-parents">
+                            Putra Pertama dari<br>
+                            Bapak Bambang Prasetyo dan<br>
+                            Ibu Indira Sari
+                        </p>
+                        <a href="https://instagram.com/amir_hakim" class="couple-instagram">
+                            <i class="fab fa-instagram"></i> @Amir_Hakim
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Couple Names -->
+                <div class="couple-title" data-aos="fade-up" data-aos-delay="800">
+                    <h2>Amir & Sari</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Groom Section -->
+        <section class="wedding-section couple-section" style="background: var(--white);">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>THE GROOM</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Save The Date -->
+        <section class="wedding-section save-date">
+            <div class="container">
+                <h2 data-aos="fade-down">SAVE</h2>
+                <div class="section-header" data-aos="fade-up" data-aos-delay="200">
+                    <h2 style="color: white; margin-bottom: 2rem;">The Date</h2>
+                </div>
+                <div class="big-date" data-aos="zoom-in" data-aos-delay="400">15</div>
+                <div class="month" data-aos="fade-up" data-aos-delay="600">Juli 2025</div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section class="wedding-section event-details">
+            <div class="container">
+                <div class="events-grid">
+                    <!-- Akad Nikah -->
+                    <div class="event-card" data-aos="fade-up">
+                        <div class="event-rings">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <h3 class="event-type">AKAD<br>Nikah</h3>
+                        <div class="event-day">Sabtu</div>
+                        <div class="event-date">15</div>
+                        <div class="event-month">Juli 2025</div>
+                        <div class="event-time">08:00 WIB - Selesai</div>
+                        <div class="event-venue">
+                            <strong>Kediaman Mempelai Wanita</strong>
+                            Jl. Melati No. 123, Surabaya, Jawa Timur
+                        </div>
+                        <a href="https://maps.google.com/" class="btn-maps" target="_blank">
+                            <i class="fas fa-map-marker-alt"></i> Google Maps
+                        </a>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="event-rings">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3 class="event-type">Resepsi<br>Nikah</h3>
+                        <div class="event-day">Sabtu</div>
+                        <div class="event-date">15</div>
+                        <div class="event-month">Juli 2025</div>
+                        <div class="event-time">11:00 WIB - 15:00 WIB</div>
+                        <div class="event-venue">
+                            <strong>Gedung Serbaguna Melati</strong>
+                            Jl. Mawar Raya No. 456, Surabaya, Jawa Timur
+                        </div>
+                        <a href="https://maps.google.com/" class="btn-maps" target="_blank">
+                            <i class="fas fa-map-marker-alt"></i> Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Story -->
+        <section class="wedding-section love-story">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Love story</h2>
+                </div>
+                
+                <div class="story-timeline">
+                    <div class="story-item" data-aos="fade-right">
+                        <div class="story-content">
+                            <div class="story-year">Tahun 2019</div>
+                            <h4 class="story-phase">Awal Bertemu</h4>
+                            <p class="story-text">Kami pertama kali bertemu di kampus saat mengikuti kegiatan organisasi mahasiswa. Dari pertemuan singkat itu, ternyata takdir mempertemukan kami dalam ikatan yang lebih dalam.</p>
+                        </div>
+                        <div class="story-dot"></div>
+                    </div>
+                    
+                    <div class="story-item" data-aos="fade-left">
+                        <div class="story-content">
+                            <div class="story-year">Tahun 2021</div>
+                            <h4 class="story-phase">Lamaran</h4>
+                            <p class="story-text">Setelah lulus kuliah dan membangun karier masing-masing, kami memutuskan untuk melanjutkan hubungan ke jenjang yang lebih serius dengan acara lamaran yang sederhana namun berkesan.</p>
+                        </div>
+                        <div class="story-dot"></div>
+                    </div>
+                    
+                    <div class="story-item" data-aos="fade-right">
+                        <div class="story-content">
+                            <div class="story-year">Tahun 2025</div>
+                            <h4 class="story-phase">Resepsi</h4>
+                            <p class="story-text">Dan akhirnya, dengan restu Allah SWT dan kedua orang tua, kami akan bersatu dalam ikatan pernikahan yang sakral. Terima kasih telah menjadi bagian dari perjalanan cinta kami.</p>
+                        </div>
+                        <div class="story-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Streaming -->
+        <section class="wedding-section live-streaming">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Live Streaming</h2>
+                </div>
+                
+                <div class="streaming-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="instagram-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3 class="streaming-names">Amir & Sari</h3>
+                    <div class="streaming-details">
+                        <p><strong>Hari/Tanggal :</strong> Sabtu, 15 Juli 2025<br>
+                        <strong>Pukul :</strong> 08.00 WIB s/d Selesai</p>
+                    </div>
+                    <div class="streaming-note">
+                        <p>Bagi Bapak/Ibu yang berhalangan hadir bisa mengikuti acara pernikahan kami secara virtual melalui akun Instagram berikut ini</p>
+                    </div>
+                    <a href="https://instagram.com/amir_sari_wedding" class="btn-instagram" target="_blank">
+                        <i class="fab fa-instagram"></i> @Amir_Sari_Wedding
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift -->
+        <section class="wedding-section wedding-gift">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>WEDDING</h2>
+                    <h2 style="margin-top: -2rem;">Gift</h2>
+                </div>
+                
+                <div class="gift-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gift-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="gift-message">
+                        <p>Doa restu anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih anda, anda dapat memberi kado secara cashless.</p>
+                    </div>
+                    <a href="#" class="btn-gift" onclick="showGiftModal()">
+                        Klik Wedding Gift
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Section -->
+        <section class="wedding-section rsvp-section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>RSVP</h2>
+                    <h2 style="margin-top: -2rem;">Ucapan</h2>
+                </div>
+                
+                <div class="rsvp-stats" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <span class="stat-count" id="totalComments">0</span>
+                        <span class="stat-label">Comments</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-count" id="totalAttending">0</span>
+                        <span class="stat-label">Hadir</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-count" id="totalNotAttending">0</span>
+                        <span class="stat-label">Tidak Hadir</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-count" id="totalMaybe">0</span>
+                        <span class="stat-label">Masih Ragu</span>
+                    </div>
+                </div>
+
+                <div class="rsvp-form-container" data-aos="fade-up" data-aos-delay="400">
+                    <form id="rsvpForm">
+                        <div class="form-field">
+                            <input type="text" class="form-input" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-field">
+                            <textarea class="form-input form-textarea" placeholder="Ucapan & Doa" required></textarea>
+                        </div>
+                        <div class="form-field">
+                            <select class="form-input" required>
+                                <option value="">Konfirmasi Kehadiran</option>
+                                <option value="hadir">Hadir</option>
+                                <option value="tidak-hadir">Tidak Hadir</option>
+                                <option value="masih-ragu">Masih Ragu</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <input type="number" class="form-input" placeholder="Jumlah yang akan hadir" min="0" max="5">
+                        </div>
+                        <button type="submit" class="btn-send">Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thank You Footer -->
+        <section class="wedding-section thank-you">
+            <div class="container">
+                <div data-aos="fade-up">
+                    <h2 class="thanks-title">Terimakasih</h2>
+                    <div class="thanks-subtitle">Kami Yang Berbahagia</div>
+                    <h3 class="thanks-names">Amir & Sari</h3>
+                    <div class="thanks-family">Kedua Mempelai & Keluarga Besar</div>
+                </div>
+                
+                <div class="footer-social" data-aos="fade-up" data-aos-delay="200">
+                    <a href="https://wa.me/+628123456789" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                
+                <div class="footer-credit" data-aos="fade-up" data-aos-delay="400">
+                    <p>Design By Asmara Digital</p>
+                    <p>&copy; 2025 Amir & Sari Wedding</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,
+            once: true,
+            offset: 50,
+            easing: 'ease-out-cubic'
+        });
+
+        // Page Loading
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('pageLoader').classList.add('hide');
+            }, 2000);
+        });
+
+        // Snow Animation
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = ['❅', '❆', '❄'][Math.floor(Math.random() * 3)];
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = Math.random() * 4 + 6 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+            snowflake.style.fontSize = Math.random() * 12 + 12 + 'px';
+
+            document.getElementById('snowContainer').appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 10000);
+        }
+
+        // Create snowflakes
+        setInterval(createSnowflake, 400);
+
+        // Open invitation
+        function openInvitation() {
+            const cover = document.getElementById('coverInvitation');
+            const content = document.getElementById('weddingContent');
+            
+            cover.classList.add('hidden');
+            
+            setTimeout(() => {
+                cover.style.display = 'none';
+                content.classList.add('active');
+                AOS.refresh();
+            }, 1500);
+        }
+
+        // RSVP Form
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = this.querySelector('input[type="text"]').value;
+            const message = this.querySelector('textarea').value;
+            const attendance = this.querySelector('select').value;
+            
+            if (!name || !message || !attendance) {
+                alert('Mohon lengkapi semua field yang diperlukan!');
+                return;
+            }
+
+            // Update statistics
+            updateStats(attendance);
+            
+            // Show success message
+            showNotification('Terima kasih! Ucapan Anda telah berhasil dikirim.', 'success');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Update RSVP Statistics
+        function updateStats(attendance) {
+            const totalComments = document.getElementById('totalComments');
+            totalComments.textContent = parseInt(totalComments.textContent) + 1;
+            
+            const attendanceMap = {
+                'hadir': 'totalAttending',
+                'tidak-hadir': 'totalNotAttending', 
+                'masih-ragu': 'totalMaybe'
+            };
+            
+            if (attendanceMap[attendance]) {
+                const element = document.getElementById(attendanceMap[attendance]);
+                element.textContent = parseInt(element.textContent) + 1;
+            }
+        }
+
+        // Show Gift Modal
+        function showGiftModal() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.85);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10001;
+                animation: fadeInModal 0.4s ease;
+            `;
+
+            modal.innerHTML = `
+                <div style="background: white; padding: 3rem; border-radius: 25px; max-width: 550px; width: 90%; text-align: center; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.3);">
+                    <button onclick="closeModal(this)" style="position: absolute; top: 20px; right: 25px; background: none; border: none; font-size: 2rem; cursor: pointer; color: #999; line-height: 1;">&times;</button>
+                    
+                    <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #C9A96E, #8B6B3D); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2.5rem; color: white; font-size: 2.5rem;">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    
+                    <h3 style="color: var(--primary-gold); margin-bottom: 2rem; font-family: 'Dancing Script', cursive; font-size: 2.5rem; font-weight: 600;">Wedding Gift</h3>
+                    
+                    <p style="margin-bottom: 2.5rem; color: #666; line-height: 1.8; font-size: 1.1rem;">Doa restu Bapak/Ibu adalah hadiah terbaik bagi kami. Namun jika ingin memberi hadiah:</p>
+                    
+                    <div style="text-align: left; margin-bottom: 2.5rem;">
+                        <h4 style="color: var(--primary-gold); margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 600;">🏦 Transfer Bank:</h4>
+                        
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem; position: relative; border-left: 4px solid var(--primary-gold);">
+                            <strong style="color: var(--dark-text); font-size: 1.1rem;">BCA: 1234567890</strong><br>
+                            <small style="color: #666;">a.n. Amir Hakim Prasetyo</small>
+                            <button onclick="copyAccount('1234567890')" style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); background: var(--primary-gold); color: white; border: none; padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 500;">Copy</button>
+                        </div>
+                        
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem; position: relative; border-left: 4px solid var(--primary-gold);">
+                            <strong style="color: var(--dark-text); font-size: 1.1rem;">BNI: 0987654321</strong><br>
+                            <small style="color: #666;">a.n. Sari Dewi Permatasari</small>
+                            <button onclick="copyAccount('0987654321')" style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); background: var(--primary-gold); color: white; border: none; padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 500;">Copy</button>
+                        </div>
+                        
+                        <h4 style="color: var(--primary-gold); margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 600;">📱 E-Wallet:</h4>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px; position: relative; border-left: 4px solid var(--primary-gold);">
+                            <strong style="color: var(--dark-text); font-size: 1.1rem;">081234567890</strong><br>
+                            <small style="color: #666;">OVO / GoPay / DANA</small>
+                            <button onclick="copyAccount('081234567890')" style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); background: var(--primary-gold); color: white; border: none; padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 500;">Copy</button>
+                        </div>
+                    </div>
+                    
+                    <p style="font-size: 1rem; color: #666; margin-bottom: 0;">Terima kasih atas perhatian dan doa restu Bapak/Ibu 🙏</p>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.querySelector('button'));
+                }
+            });
+        }
+
+        function closeModal(button) {
+            const modal = button.closest('div').parentElement;
+            modal.style.animation = 'fadeOutModal 0.3s ease forwards';
+            setTimeout(() => {
+                modal.remove();
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function copyAccount(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Nomor rekening berhasil disalin!', 'success');
+            }).catch(() => {
+                showNotification('Gagal menyalin. Silakan salin manual.', 'error');
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const colors = {
+                success: '#28a745',
+                error: '#dc3545', 
+                info: '#007bff'
+            };
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: ${colors[type]};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 12px;
+                z-index: 10002;
+                font-weight: 500;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+                animation: slideInNotif 0.4s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutNotif 0.4s ease forwards';
+                setTimeout(() => notification.remove(), 400);
+            }, 4000);
+        }
+
+        // Add CSS animations
+        const animations = document.createElement('style');
+        animations.textContent = `
+            @keyframes fadeInModal {
+                from { opacity: 0; transform: scale(0.9); }
+                to { opacity: 1; transform: scale(1); }
+            }
+            
+            @keyframes fadeOutModal {
+                from { opacity: 1; transform: scale(1); }
+                to { opacity: 0; transform: scale(0.9); }
+            }
+            
+            @keyframes slideInNotif {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOutNotif {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(animations);
+    </script>
+</body>
+</html>

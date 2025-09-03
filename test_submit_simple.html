@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Submit RSVP Sederhana</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .form-group { margin: 15px 0; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { padding: 12px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Submit RSVP - Versi Sederhana</h1>
+        <p>Test ini menggunakan approach yang sama persis dengan index.html yang disederhanakan</p>
+        
+        <form onsubmit="submitCombinedForm(event)">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="guestName" value="Test User Simple" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+            <div class="form-group">
+                <label>Konfirmasi Kehadiran</label>
+                <select name="attendance" required>
+                    <option value="">Pilih kehadiran</option>
+                    <option value="hadir" selected>Akan Hadir</option>
+                    <option value="tidak-hadir">Tidak Dapat Hadir</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Jumlah Tamu</label>
+                <select name="guestCount" required>
+                    <option value="">Pilih jumlah</option>
+                    <option value="1" selected>1 Orang</option>
+                    <option value="2">2 Orang</option>
+                    <option value="3">3 Orang</option>
+                    <option value="4">4 Orang</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Ucapan & Doa</label>
+                <textarea name="wishMessage" rows="4" placeholder="Tuliskan ucapan dan doa terbaik untuk kami..." required>Selamat menempuh hidup baru! Semoga langgeng dan bahagia selalu. Test message simple version.</textarea>
+            </div>
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                RSVP
+            </button>
+        </form>
+
+        <div id="results"></div>
+        
+        <h3>Debug Console Output:</h3>
+        <div id="consoleOutput" style="background: #000; color: #0f0; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto;"></div>
+        
+        <button onclick="testLoadWishes()" style="margin-top: 10px;">Test Load Wishes</button>
+        <button onclick="clearOutput()">Clear Output</button>
+    </div>
+
+    <script>
+        // API Configuration - EXACTLY SAME AS INDEX.HTML
+        const API_BASE_URL = 'https://amirindah.lovestoblog.com/api/rsvp_handler_fixed.php';
+        
+        // Debug mode - set to true for debugging
+        const DEBUG_MODE = true;
+        
+        function debugLog(message, data = null) {
+            if (DEBUG_MODE) {
+                const timestamp = new Date().toLocaleTimeString();
+                console.log(`[${timestamp}] ${message}`, data);
+                
+                // Also log to our visual console
+                const consoleDiv = document.getElementById('consoleOutput');
+                const logEntry = document.createElement('div');
+                logEntry.innerHTML = `[${timestamp}] ${message} ${data ? JSON.stringify(data) : ''}`;
+                consoleDiv.appendChild(logEntry);
+                consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            }
+        }
+        
+        function addResult(message, type = 'info', data = null) {
+            const resultsDiv = document.getElementById('results');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result ${type}`;
+            resultDiv.innerHTML = `
+                <strong>${message}</strong>
+                ${data ? `<pre>${typeof data === 'string' ? data : JSON.stringify(data, null, 2)}</pre>` : ''}
+            `;
+            resultsDiv.appendChild(resultDiv);
+        }
+        
+        function clearOutput() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('consoleOutput').innerHTML = '';
+        }
+        
+        function showNotification(message, type = 'info') {
+            addResult(message, type);
+            debugLog(`NOTIFICATION [${type}]: ${message}`);
+        }
+        
+        // EXACT SAME FUNCTION AS INDEX.HTML - SIMPLIFIED VERSION
+        async function submitCombinedForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitBtn = form.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Get form data safely
+            const formData = new FormData(form);
+            const guestName = formData.get('guestName') || '';
+            const attendance = formData.get('attendance') || '';
+            const guestCount = formData.get('guestCount') || '';
+            const wishMessage = formData.get('wishMessage') || '';
+            
+            // Debug log
+            debugLog('Form data raw:', { guestName, attendance, guestCount, wishMessage });
+            
+            // Validate required fields
+            debugLog('Starting validation...');
+            if (!guestName.trim()) {
+                debugLog('❌ Validation failed: Guest name is empty');
+                showNotification('Nama lengkap wajib diisi', 'error');
+                form.querySelector('input[name="guestName"]').focus();
+                return;
+            }
+            debugLog('✅ Guest name validation passed');
+            
+            if (!attendance.trim()) {
+                debugLog('❌ Validation failed: Attendance is empty');
+                showNotification('Konfirmasi kehadiran wajib dipilih', 'error');
+                form.querySelector('select[name="attendance"]').focus();
+                return;
+            }
+            debugLog('✅ Attendance validation passed');
+            
+            if (!guestCount.trim()) {
+                debugLog('❌ Validation failed: Guest count is empty');
+                showNotification('Jumlah tamu wajib dipilih', 'error');
+                form.querySelector('select[name="guestCount"]').focus();
+                return;
+            }
+            debugLog('✅ Guest count validation passed');
+            
+            if (!wishMessage.trim()) {
+                debugLog('❌ Validation failed: Wish message is empty');
+                showNotification('Ucapan dan doa wajib diisi', 'error');
+                form.querySelector('textarea[name="wishMessage"]').focus();
+                return;
+            }
+            debugLog('✅ Wish message validation passed');
+            
+            if (wishMessage.trim().length < 10) {
+                debugLog('❌ Validation failed: Wish message too short');
+                showNotification('Ucapan dan doa minimal 10 karakter', 'error');
+                form.querySelector('textarea[name="wishMessage"]').focus();
+                return;
+            }
+            debugLog('✅ All validations passed');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            submitBtn.style.opacity = '0.7';
+            
+            try {
+                debugLog('Submitting to API:', API_BASE_URL);
+                
+                // Submit combined RSVP and wish data
+                const combinedData = {
+                    guest_name: guestName.trim(),
+                    attendance: attendance.trim(),
+                    guest_count: parseInt(guestCount) || 1,
+                    wish_message: wishMessage.trim()
+                };
+                
+                debugLog('Combined Data:', combinedData);
+                
+                const response = await fetch(`${API_BASE_URL}?action=submit_rsvp`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(combinedData)
+                });
+                
+                debugLog('Response status:', response.status);
+                debugLog('Response headers:', [...response.headers.entries()]);
+                
+                if (response.ok) {
+                    try {
+                        const result = await response.json();
+                        debugLog('Response data:', result);
+                        
+                        if (result.success) {
+                            debugLog('✅ RSVP submission successful');
+                            showNotification('RSVP dan ucapan berhasil dikirim! Terima kasih atas kehadiran Anda.', 'success');
+                            
+                            // Reset form
+                            // form.reset(); // Don't reset for testing
+                            
+                        } else {
+                            debugLog('❌ API returned success:false:', result);
+                            showNotification(result.message || result.error || 'Gagal mengirim data. Silakan coba lagi.', 'error');
+                        }
+                    } catch (parseError) {
+                        debugLog('❌ JSON parse error:', parseError);
+                        const responseText = await response.text();
+                        debugLog('Response text:', responseText);
+                        
+                        // Check if it's HTML with JS protection
+                        if (responseText.includes('aes.js') || responseText.includes('toNumbers')) {
+                            debugLog('🛡️ JavaScript protection detected');
+                            showNotification('Server sedang dalam perlindungan. Silakan coba lagi dalam beberapa saat.', 'error');
+                        } else if (response.status >= 200 && response.status < 300) {
+                            // If status is success but can't parse JSON, assume it worked
+                            debugLog('✅ Assuming success due to 2xx status despite parse error');
+                            showNotification('RSVP dan ucapan berhasil dikirim! Terima kasih.', 'success');
+                        } else {
+                            showNotification('Terjadi kesalahan format response. Silakan coba lagi.', 'error');
+                        }
+                    }
+                } else {
+                    debugLog('❌ HTTP Error:', response.status);
+                    try {
+                        const errorData = await response.json();
+                        debugLog('Error response data:', errorData);
+                        showNotification(errorData.message || errorData.error || 'Terjadi kesalahan server', 'error');
+                    } catch (e) {
+                        const errorText = await response.text();
+                        debugLog('Error response text:', errorText);
+                        showNotification('Terjadi kesalahan server. Silakan coba lagi.', 'error');
+                    }
+                }
+                
+            } catch (error) {
+                debugLog('❌ Submit error:', error);
+                showNotification('Terjadi kesalahan jaringan. Periksa koneksi internet Anda dan coba lagi.', 'error');
+            } finally {
+                // Restore button
+                debugLog('Restoring button state');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.opacity = '1';
+            }
+        }
+        
+        // Test load wishes function
+        async function testLoadWishes() {
+            debugLog('=== TESTING LOAD WISHES ===');
+            
+            try {
+                debugLog('Loading wishes from:', `${API_BASE_URL}?action=get_wishes&page=1&limit=5`);
+                const response = await fetch(`${API_BASE_URL}?action=get_wishes&page=1&limit=5`);
+                debugLog('Load wishes response status:', response.status);
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    debugLog('Load wishes response data:', result);
+                    
+                    if (result.success) {
+                        const wishes = result.data.wishes;
+                        debugLog('Wishes received count:', wishes.length);
+                        
+                        if (wishes && wishes.length > 0) {
+                            debugLog('✅ Wishes loaded successfully');
+                            showNotification(`✅ Load Wishes Success! Found ${wishes.length} wishes`, 'success', result);
+                        } else {
+                            debugLog('No wishes found');
+                            showNotification('No wishes found, but API working', 'info');
+                        }
+                    } else {
+                        debugLog('❌ API returned success:false for load wishes:', result);
+                        showNotification('API returned success:false for load wishes', 'error', result);
+                    }
+                } else {
+                    debugLog('❌ HTTP error loading wishes:', response.status);
+                    showNotification(`HTTP error loading wishes: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                debugLog('❌ Error loading wishes:', error);
+                showNotification('Error loading wishes', 'error', error.message);
+            }
+        }
+        
+        // Auto-log on page load
+        window.onload = () => {
+            debugLog('🚀 Test page loaded - ready to test submit RSVP');
+            addResult('Test page loaded. Ready to test RSVP submission.', 'info');
+        };
+    </script>
+</body>
+</html>

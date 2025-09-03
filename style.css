@@ -1,0 +1,3291 @@
+/* Asmara Digital Elegant Theme - Simple Animations */
+
+:root {
+    --primary-gold: #C9A96E;
+    --secondary-gold: #8B6B3D;
+    --cream-bg: #F5F3F0;
+    --dark-text: #2C2C2C;
+    --light-text: #6B6B6B;
+    --white: #FFFFFF;
+}
+
+/* Simple Fade-in Animation System */
+.fade-in {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    will-change: opacity, transform; /* Optimize for animations */
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered animation delays for sequential elements */
+.fade-in:nth-child(1) { transition-delay: 0.05s; }
+.fade-in:nth-child(2) { transition-delay: 0.1s; }
+.fade-in:nth-child(3) { transition-delay: 0.15s; }
+.fade-in:nth-child(4) { transition-delay: 0.2s; }
+.fade-in:nth-child(5) { transition-delay: 0.25s; }
+
+/* Button hover animations */
+.btn-open, .submit-btn {
+    transition: all 0.3s ease !important;
+}
+
+.btn-open:hover, .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Mobile optimizations - faster animations */
+@media (max-width: 768px) {
+    .fade-in {
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        transform: translateY(8px); /* Smaller movement */
+        will-change: opacity, transform;
+    }
+    
+    /* Remove staggered delays on mobile for instant feel */
+    .fade-in:nth-child(n) { transition-delay: 0s; }
+    
+    /* Ensure smooth scrolling is not affected */
+    * {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: auto !important; /* Force auto scroll for mobile */
+        overscroll-behavior: contain; /* Prevent bounce scroll */
+    }
+    
+    /* Prevent any section from capturing scroll events */
+    .wedding-section * {
+        touch-action: inherit !important;
+    }
+    
+    /* Fix any potential scroll blocking elements */
+    div, section, article {
+        overflow: visible !important;
+        position: relative !important;
+    }
+    
+    /* Exception for elements that need specific overflow and positioning */
+    .page-loader, .cover-invitation, .music-player {
+        overflow: hidden !important;
+        position: fixed !important;
+    }
+    
+    /* Exception for countdown section - maintain proper styling */
+    .countdown-section {
+        position: relative !important;
+        overflow: visible !important;
+    }
+    
+    .countdown-overlay {
+        position: absolute !important;
+    }
+    
+    /* Faster button animations */
+    .btn-open, .submit-btn {
+        transition: all 0.2s ease !important;
+    }
+    
+    /* Disable snow animation on mobile */
+    .snowflake {
+        display: none !important;
+    }
+    
+    /* Ensure scrolling is never blocked */
+    body {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+    }
+    
+    /* Reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce) {
+        .fade-in {
+            transition: none;
+            transform: none;
+        }
+        
+        .btn-open, .submit-btn {
+            transition: none !important;
+        }
+    }
+}
+
+/* Desktop optimizations */
+@media (min-width: 769px) {
+    /* Keep smooth scrolling for desktop */
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark-text);
+    overflow-x: hidden;
+    background: var(--white);
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    max-width: 100vw;
+    width: 100%;
+    /* Mobile scroll optimization */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    /* Prevent bounce effect on mobile */
+    overscroll-behavior: contain;
+    /* Touch action optimization */
+    touch-action: pan-y;
+}
+
+.container {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Typography Classes */
+.dancing-script {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+}
+
+.cormorant {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.great-vibes {
+    font-family: 'Great Vibes', cursive;
+}
+
+/* Snow Animation - Exact Match */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    z-index: 9999;
+    user-select: none;
+    cursor: default;
+    animation: snowfall 8s linear infinite;
+    color: rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Music Player Styles */
+.music-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    max-width: calc(100vw - 40px);
+}
+
+.music-toggle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(201, 169, 110, 0.3);
+    animation: musicPulse 2s ease-in-out infinite;
+}
+
+.music-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(201, 169, 110, 0.4);
+}
+
+.music-toggle.playing {
+    animation: musicPlaying 1.5s ease-in-out infinite;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 12px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.music-player:hover .volume-control {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.volume-icon {
+    color: var(--primary-gold);
+    font-size: 0.9rem;
+}
+
+.volume-slider {
+    width: 80px;
+    height: 4px;
+    border-radius: 2px;
+    background: #ddd;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-gold);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-gold);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(201, 169, 110, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(201, 169, 110, 0.5);
+    }
+}
+
+@keyframes musicPlaying {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Cover Section - Exact Match */
+/*============================ AKU EDIT DARI SINI SIF =======================================*/
+/* Cover Section - Exact Match */
+.cover-invitation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), 
+                url("/image/galery/cover1_amir_indah.png");
+    background-position: center top;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-color: black;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden; /* Prevent any content from overflowing */
+    animation: zoomin 10s ease-in-out infinite alternate; /*buat animasi zoom in sif biar cepet pake css */
+}
+
+/* Ini skrip buat parameter animasinya sif */
+@keyframes zoomin {
+  from {
+    background-size: 100% auto;
+  }
+  to {
+    background-size: 120% auto; /* zoom in pelan2 */
+  }
+}
+/*=========================== SAMPAI SINI ===========================================================*/
+
+
+/* Prevent body scroll when cover is active */
+body:has(.cover-invitation:not(.hidden)) {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* Fallback for browsers that don't support :has() */
+body.cover-active {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+.cover-invitation.hidden {
+    transform: translateY(-100%);
+}
+
+.cover-content {
+    text-align: center;
+    color: white;
+    max-width: 500px;
+    padding: 2rem;
+}
+
+.cover-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.cover-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 2rem 0;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    background: linear-gradient(135deg, #C9A96E, #FFFFFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cover-date {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.cover-guest {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 1.2rem 2rem;
+    border-radius: 30px;
+    margin-bottom: 3rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-open {
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px rgba(201, 169, 110, 0.4);
+}
+
+.btn-open:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(201, 169, 110, 0.6);
+}
+
+/* Main Wedding Content */
+.wedding-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 1s ease-in-out;
+}
+
+.wedding-content.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Section Styling - Exact Match */
+.wedding-section {
+    padding: 80px 0;
+    position: relative;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.section-header h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--primary-gold);
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+}
+
+.section-header .subtitle {
+    font-size: 1rem;
+    color: var(--light-text);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 300;
+}
+
+/* Our Wedding Section - Exact Match */
+.our-wedding {
+    background: var(--cream-bg);
+    text-align: center;
+    padding-top: 2rem; /* Tambahan padding untuk tampilan yang lebih baik setelah scroll */
+}
+
+.bismillah {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    color: var(--primary-gold);
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.wedding-invitation {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--light-text);
+}
+
+.quran-ayah {
+    background: var(--white);
+    margin: 3rem auto;
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 700px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    border-left: 5px solid var(--primary-gold);
+}
+
+.ayah-arabic {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    line-height: 2.2;
+    margin-bottom: 1.5rem;
+    color: var(--dark-text);
+    font-weight: 500;
+}
+
+.ayah-translation {
+    font-style: italic;
+    color: var(--light-text);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.ayah-reference {
+    font-weight: 600;
+    color: var(--primary-gold);
+    font-size: 1.1rem;
+}
+
+/* Countdown Section */
+.countdown-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:url("/image/galery/countdown3_amir_indah.png");
+    background-position: center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden; /* Prevent any content from overflowing */
+    animation: zoomin 15s ease-in-out infinite alternate; /*buat animasi zoom in sif biar cepet pake css */
+    text-align: center;
+    color: white;
+    margin-bottom: -1px;
+}
+
+.countdown-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 63%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgb(245 243 240));
+    z-index: 1;
+}
+
+.countdown-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.countdown-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.countdown-subtitle {
+    
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgb(0, 0, 0);
+    margin-bottom: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    }
+
+.text-overlay {
+        width: 100%;
+        text-align: center;
+        background: linear-gradient(
+            to bottom,
+            rgba(0,0,0,0) 0%,        /* transparan di atas */
+            rgba(0,0,0,0.6) 20%,     /* makin gelap masuk */
+            rgba(0,0,0,0.6) 50%,     /* tengah tetap gelap */
+            rgba(0,0,0,0) 100%       /* transparan di bawah */
+        );
+
+        min-height: 400px; /* background minimal 300px tinggi */
+        display: flex;
+        align-items: center; /* teksnya tetep rata tengah */
+        justify-content: center;
+}
+
+.countdown-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(45deg, #fff, #f0f0f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.countdown-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 3rem;
+    letter-spacing: 2px;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.countdown-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1rem 0.8rem;
+    min-width: 80px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.countdown-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.countdown-timer .countdown-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    display: block;
+    margin-bottom: 0.3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1;
+}
+
+.countdown-timer .countdown-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+/* Photo Gallery - Exact Match */
+.photo-gallery {
+    background: var(--cream-bg);
+    padding: 4rem 0 !important;
+}
+
+.gallery-masonry {
+    columns: 3;
+    column-gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.gallery-photo {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f5f5f5;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ccc;
+    font-size: 2.5rem;
+    width: 100%;
+    height: 300px;
+}
+
+.gallery-photo:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.gallery-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 15px;
+}
+
+.gallery-img {
+    transition: transform 0.3s ease;
+}
+
+.gallery-photo:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+/* Swiper Gallery Styles */
+.gallery-swiper {
+    width: 100%;
+    padding: 2rem 0 4rem;
+    position: relative;
+}
+
+.gallery-swiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.gallery-swiper .swiper-slide-active .gallery-photo {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(201, 169, 110, 0.3);
+}
+
+.gallery-swiper .swiper-pagination {
+    bottom: 10px;
+    position: relative;
+    margin-top: 2rem;
+}
+
+.gallery-swiper .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #ccc;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.gallery-swiper .swiper-pagination-bullet-active {
+    background: var(--primary-gold);
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.gallery-swiper .swiper-button-next,
+.gallery-swiper .swiper-button-prev {
+    color: var(--primary-gold);
+    background: rgba(255, 255, 255, 0.9);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.gallery-swiper .swiper-button-next:hover,
+.gallery-swiper .swiper-button-prev:hover {
+    background: var(--primary-gold);
+    color: white;
+    transform: scale(1.1);
+}
+
+.gallery-swiper .swiper-button-next::after,
+.gallery-swiper .swiper-button-prev::after {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Couple Section - Exact Match */
+.couple-section {
+    background: var(--white);
+}
+
+.couple-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.bride-info, .groom-info {
+    text-align: center;
+}
+
+.couple-image {
+    width: 280px;
+    height: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto 2rem;
+    position: relative;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ccc;
+    font-size: 4rem;
+}
+
+.couple-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 17px;
+}
+
+.couple-image::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+    border-radius: 23px;
+    z-index: -1;
+}
+
+.couple-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: var(--primary-gold);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.couple-fullname {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 0px;
+    color: var(--dark-text);
+}
+
+.couple-parents {
+    color: var(--light-text);
+    margin-bottom: 0px;
+    line-height: 1.6;
+}
+
+.couple-instagram {
+    color: var(--primary-gold);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.couple-instagram:hover {
+    color: var(--secondary-gold);
+    transform: translateY(-2px);
+}
+
+.couple-divider {
+    width: 3px;
+    height: 200px;
+    background: linear-gradient(to bottom, #C9A96E, #8B6B3D);
+    position: relative;
+    align-self: center;
+}
+
+.couple-divider::before {
+    content: '&';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: var(--cream-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--primary-gold);
+    border: 4px solid var(--primary-gold);
+    font-weight: 700;
+}
+
+.couple-title {
+    text-align: center;
+    margin: 4rem 0 0;
+}
+
+.couple-title h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Save The Date - Exact Match */
+.save-date {
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: visible; /* Changed from hidden to visible for mobile scroll */
+}
+
+.save-date::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+    opacity: 0.5;
+    pointer-events: none; /* Prevent pseudo-element from blocking touches */
+}
+
+.save-date .container {
+    position: relative;
+    z-index: 1;
+}
+
+.save-date h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.save-date .big-date {
+    font-size: 8rem;
+    font-weight: 700;
+    line-height: 0.8;
+    margin: 2rem 0 1rem;
+    text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+}
+
+.save-date .month {
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Event Details - Exact Match */
+.event-details {
+    background: var(--white);
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.event-card {
+    background: var(--cream-bg);
+    border-radius: 25px;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.1), transparent);
+    transition: left 1s ease;
+}
+
+.event-card:hover::before {
+    left: 100%;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.event-rings {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.event-rings img {
+    width: 50px;
+    height: 50px;
+    filter: brightness(0) invert(1);
+}
+
+.event-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--primary-gold);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.event-day {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.event-date {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--primary-gold);
+    margin: 1rem 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.event-month {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.event-time {
+    font-size: 1.2rem;
+    color: var(--light-text);
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.event-venue {
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    color: var(--dark-text);
+}
+
+.event-venue strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-maps {
+    background: var(--secondary-gold);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-maps:hover {
+    background: var(--primary-gold);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Love Story Timeline - Exact Match */
+.love-story {
+    background: var(--white);
+}
+
+.story-timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 4rem auto 0;
+}
+
+.story-timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(to bottom, #C9A96E, #8B6B3D);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.story-item {
+    position: relative;
+    margin-bottom: 5rem;
+}
+
+.story-content {
+    position: relative;
+    width: 45%;
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.story-item:nth-child(odd) .story-content {
+    left: 0;
+}
+
+.story-item:nth-child(even) .story-content {
+    left: 55%;
+}
+
+.story-year {
+    background: linear-gradient(135deg, #C9A96E, #8B6B3D);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1rem;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.story-phase {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--primary-gold);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.story-text {
+    color: var(--light-text);
+    line-height: 1.8;
+}
+
+.story-dot {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: var(--primary-gold);
+    border: 5px solid var(--white);
+    border-radius: 50%;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Live Streaming - Exact Match */
+.live-streaming {
+    background: var(--white);
+    text-align: center;
+}
+
+.streaming-card {
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--cream-bg);
+    padding: 3.5rem 2.5rem;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.instagram-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2.5rem;
+    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4rem;
+}
+
+.streaming-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: var(--primary-gold);
+    margin-bottom: 2.5rem;
+    font-weight: 600;
+}
+
+.streaming-details {
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    color: var(--light-text);
+}
+
+.streaming-note {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    color: var(--light-text);
+}
+
+.btn-instagram {
+    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-instagram:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(225, 48, 108, 0.4);
+}
+
+/* RSVP Section - Updated to match example */
+.rsvp-section {
+    background: var(--white);
+    text-align: center;
+    padding: 5rem 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.rsvp-section h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: var(--primary-gold);
+    margin-bottom: 20px;
+}
+
+.rsvp-section p {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--light-text);
+}
+
+.rsvp-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--cream-bg);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--primary-gold);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e5e5e5;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background: var(--white);
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #999;
+    opacity: 0.7;
+}
+
+.form-group select {
+    color: #666;
+    cursor: pointer;
+}
+
+.form-group select option:first-child {
+    color: #999;
+    opacity: 0.7;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 0.2rem rgba(201, 169, 110, 0.2);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, var(--primary-gold) 0%, #8B6B3D 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Wishes Display Styles */
+.wishes-display {
+    position: relative;
+    margin-top: 3rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+}
+
+.wishes-display h3 {
+    color: var(--primary-gold);
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+}
+
+/* Scroll Indicator dari contoh */
+.wishes-display::after {
+    content: "↓ Scroll untuk melihat lebih banyak ucapan ↓";
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-gold);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.wishes-display.has-more-wishes::after {
+    opacity: 1;
+}
+
+.wishes-list {
+    max-width: 800px;
+    margin: 0 auto;
+    max-height: 400px !important; /* Force max height */
+    overflow-y: auto !important; /* Force scrollable */
+    overflow-x: hidden !important; /* Prevent horizontal scroll */
+    padding-right: 10px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    position: relative;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    box-sizing: border-box !important;
+    contain: layout style;
+    width: 100% !important;
+    /* Critical mobile fixes */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    /* Ensure scrolling works */
+    min-height: 0;
+    flex: 1;
+}
+
+/* Custom scrollbar styling dari contoh */
+.wishes-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.wishes-list::-webkit-scrollbar-track {
+    background: rgba(245, 245, 220, 0.3);
+    border-radius: 10px;
+}
+
+.wishes-list::-webkit-scrollbar-thumb {
+    background: var(--primary-gold);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.wishes-list::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-gold);
+}
+
+.wish-item {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box !important;
+    width: 100% !important; /* Force full width */
+    max-width: 100% !important; /* Prevent overflow */
+    overflow: hidden;
+    /* Prevent horizontal expansion */
+    min-width: 0;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+.wish-item h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 16px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0 0 10px 0;
+}
+
+.wish-item p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    max-width: 100%;
+    overflow: hidden;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+.wish-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.wish-name {
+    font-weight: 600;
+    color: var(--primary-gold);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.wish-message {
+    color: var(--light-text);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Wedding Gift Section */
+.wedding-gift {
+    background: var(--cream-bg);
+    text-align: center;
+    padding: 5rem 0;
+}
+
+.gift-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.gift-message {
+    margin-bottom: 3rem;
+}
+
+.gift-message p {
+    font-size: 1.1rem;
+    color: var(--light-text);
+    line-height: 1.6;
+}
+
+.gift-accounts {
+    margin-bottom: 3rem;
+}
+
+.gift-section-title {
+    margin: 3rem 0 2rem;
+}
+
+.gift-section-title h4 {
+    color: var(--primary-gold);
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.account-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(201, 169, 110, 0.2);
+}
+
+.bank-logo {
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bank-name {
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.bank-name.ewallet {
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.account-details {
+    flex-grow: 1;
+}
+
+.account-number {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.5rem;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.account-name {
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+.copy-btn {
+    background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201, 169, 110, 0.4);
+    background: linear-gradient(135deg, var(--secondary-gold), var(--primary-gold));
+}
+
+.copy-btn:active {
+    transform: translateY(0);
+}
+
+.gift-footer {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.gift-footer p {
+    color: var(--light-text);
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* Thank You Footer - Exact Match */
+.thank-you {
+    background: var(--dark-text);
+    color: white;
+    text-align: center;
+    padding: 5rem 0 3rem;
+}
+
+.thanks-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.thanks-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: var(--primary-gold);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.thanks-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #C9A96E, #FFFFFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.thanks-family {
+    color: #cccccc;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.footer-social {
+    margin-bottom: 3rem;
+}
+
+.footer-social a {
+    color: var(--primary-gold);
+    font-size: 2.5rem;
+    margin: 0 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: white;
+    transform: translateY(-5px);
+}
+
+.footer-credit {
+    border-top: 1px solid #444;
+    padding-top: 2rem;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.footer-credit p {
+    margin-bottom: 0.5rem;
+}
+
+/* Enhanced Responsive Design */
+
+/* Small Mobile (320px - 480px) */
+@media (max-width: 480px) {
+    .cover-invitation {
+        padding: 1rem;
+    }
+    
+    .cover-names {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .cover-subtitle, .cover-date {
+        font-size: 1rem;
+    }
+    
+    .cover-guest {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn-open {
+        padding: 12px 25px;
+        font-size: 0.95rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .bismillah {
+        font-size: 1.2rem;
+        margin: 1.5rem 0;
+    }
+    
+    .quran-ayah {
+        padding: 1.5rem;
+        margin: 2rem 1rem;
+    }
+    
+    .ayah-arabic {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    
+    .ayah-translation {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+    
+    .couple-name {
+        font-size: 1.8rem;
+    }
+    
+    .couple-fullname {
+        font-size: 0.9rem;
+    }
+    
+    .couple-parents {
+        font-size: 0.8rem;
+    }
+    
+    .couple-image {
+        width: 200px;
+        height: 250px;
+    }
+    
+    /* Countdown Section Small Mobile */
+    .countdown-names {
+        font-size: 2.8rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .countdown-subtitle {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+    
+    .countdown-text {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .countdown-timer {
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .countdown-box {
+        padding: 1rem 0.5rem;
+        min-width: 60px;
+        border-radius: 12px;
+    }
+    
+    .countdown-timer .countdown-number {
+        font-size: 1.5rem;
+        margin-bottom: 0.2rem;
+    }
+    
+    .countdown-timer .countdown-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
+    }
+
+    .save-date .big-date {
+        font-size: 4rem;
+    }
+    
+    .save-date .month {
+        font-size: 1.5rem;
+    }
+    
+    .event-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .event-date {
+        font-size: 2.5rem;
+    }
+    
+    .event-venue {
+        font-size: 0.85rem;
+    }
+    
+    .event-time {
+        font-size: 0.9rem;
+    }
+    
+    .btn-maps {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+    
+    .story-content {
+        padding: 1rem;
+        width: calc(100% - 60px);
+        left: 60px !important;
+    }
+    
+    .story-timeline::after {
+        left: 25px;
+    }
+    
+    .story-dot {
+        left: 25px;
+        width: 12px;
+        height: 12px;
+    }
+    
+    .story-year {
+        font-size: 0.8rem;
+    }
+    
+    .story-phase {
+        font-size: 1.1rem;
+    }
+    
+    .story-text {
+        font-size: 0.85rem;
+    }
+    
+    .rsvp-form-container {
+        padding: 2rem 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .form-input {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .form-textarea {
+        min-height: 100px;
+    }
+    
+    .btn-send {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+    
+    .thanks-title {
+        font-size: 2rem;
+    }
+    
+    .thanks-names {
+        font-size: 1.8rem;
+    }
+    
+    .footer-social a {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .music-player {
+        top: 8px;
+        right: 8px;
+        gap: 5px;
+        max-width: calc(100vw - 16px);
+    }
+    
+    .music-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 0.9rem;
+    }
+    
+    .volume-control {
+        padding: 5px 6px;
+        border-radius: 18px;
+        font-size: 0.8rem;
+    }
+    
+    .volume-slider {
+        width: 40px;
+    }
+    
+    .volume-icon {
+        font-size: 0.7rem;
+    }
+    
+    /* Wedding Gift Mobile */
+    .wedding-gift {
+        padding: 3rem 0;
+    }
+    
+    .gift-content {
+        padding: 0 1rem;
+    }
+    
+    .account-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+    
+    .bank-logo {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .account-number {
+        font-size: 1.1rem;
+    }
+    
+    .account-name {
+        font-size: 0.9rem;
+    }
+    
+    .copy-btn {
+        padding: 10px 18px;
+        font-size: 0.85rem;
+        width: 100%;
+        max-width: 150px;
+    }
+    
+    .gift-section-title h4 {
+        font-size: 1.1rem;
+    }
+    
+    /* Wishes Small Mobile Styles */
+    .wishes-display {
+        margin-top: 1.5rem;
+        padding: 1rem 0.75rem;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    
+    .wishes-display h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        line-height: 1.3;
+    }
+    
+    /* Small mobile scroll indicator */
+    .wishes-display::after {
+        bottom: -22px;
+        font-size: 0.7rem;
+        padding: 6px 12px;
+    }
+    
+    .wishes-list {
+        max-height: 280px;
+        padding-right: 8px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        /* Mobile optimization */
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        overflow-y: auto;
+        overflow-x: hidden;
+        /* Prevent horizontal scroll */
+        min-width: 0;
+        flex-shrink: 1;
+    }
+    
+    .wishes-list::-webkit-scrollbar {
+        width: 4px;
+    }
+    
+    .wishes-list::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+    }
+    
+    .wish-item {
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        overflow: hidden;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        /* Prevent horizontal expansion */
+        min-width: 0;
+        flex-shrink: 1;
+    }
+    
+    .wish-item:hover {
+        box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        transform: translateX(2px);
+    }
+    
+    .wish-name {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+        line-height: 1.2;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .wish-message {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        color: #444;
+        overflow: hidden;
+    }
+}
+
+/* Tablet and Medium Mobile (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .cover-names {
+        font-size: 3.2rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2.8rem;
+    }
+    
+    .couple-image {
+        width: 220px;
+        height: 280px;
+    }
+    
+    .save-date .big-date {
+        font-size: 6rem;
+    }
+    
+    .rsvp-form-container {
+        padding: 2.5rem;
+        max-width: 500px;
+    }
+    
+    .event-card {
+        padding: 2rem;
+    }
+    
+    .story-content {
+        padding: 1.5rem;
+    }
+    
+    .quran-ayah {
+        padding: 2rem;
+        margin: 2rem 1.5rem;
+    }
+    
+    /* Wedding Gift Tablet */
+    .account-card {
+        flex-direction: row;
+        padding: 1.8rem;
+        gap: 1.2rem;
+    }
+    
+    .copy-btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+    
+    /* Wishes Tablet Styles */
+    .wishes-display {
+        padding: 1.8rem 1.5rem;
+        margin-top: 2.5rem;
+    }
+    
+    .wishes-display h3 {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+    }
+    
+    .wishes-list {
+        max-height: 350px;
+        padding: 14px;
+    }
+    
+    .wish-item {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+    
+    .wish-name {
+        font-size: 1.05rem;
+    }
+    
+    .wish-message {
+        font-size: 0.95rem;
+    }
+}
+
+/* Standard Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Mobile performance optimizations */
+    img {
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+    }
+    
+    body {
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeSpeed;
+    }
+    
+    /* Force hardware acceleration for smooth scrolling */
+    .wedding-section {
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+    }
+    
+    .container {
+        padding: 0 1rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        contain: layout style; /* Optimize container scrolling */
+    }
+    
+    .wedding-section {
+        padding: 3rem 0;
+        touch-action: pan-y !important; /* Ensure smooth mobile scrolling */
+        overflow-x: hidden !important;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    
+    /* Touch-friendly buttons */
+    button, .btn-open, .btn-send, .btn-maps, .btn-load-more {
+        min-height: 44px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* Improved touch targets */
+    a, button, input, select, textarea {
+        touch-action: manipulation;
+    }
+    
+    /* RSVP Section Mobile Fixes */
+    .rsvp-section {
+        overflow-x: hidden !important;
+    }
+    
+    .rsvp-section .container {
+        padding: 0 0.75rem;
+        overflow-x: hidden;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .cover-names {
+        font-size: 2.8rem;
+    }
+    
+    .couple-wrapper {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    
+    .couple-divider {
+        width: 200px;
+        height: 3px;
+        align-self: center;
+        margin: 2rem auto;
+    }
+    
+    .couple-divider::before {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    
+    .story-timeline::after {
+        left: 30px;
+    }
+    
+    .story-content {
+        width: calc(100% - 80px);
+        left: 80px !important;
+    }
+    
+    .story-dot {
+        left: 30px;
+    }
+    
+    .events-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+    }
+    
+    .save-date .big-date {
+        font-size: 5rem;
+    }
+    
+    /* Fix save-date scroll issue on mobile */
+    .save-date {
+        overflow: visible !important;
+        position: relative !important;
+        min-height: auto !important;
+        height: auto !important;
+        touch-action: pan-y !important;
+        background-attachment: scroll !important;
+    }
+    
+    .save-date::before {
+        position: absolute !important;
+        touch-action: none !important;
+    }
+    
+    .section-header h2 {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-masonry {
+        columns: 1;
+    }
+    
+    /* Swiper Gallery Mobile Styles */
+    .gallery-swiper {
+        padding: 1rem 0 3rem;
+    }
+    
+    .gallery-swiper .swiper-button-next,
+    .gallery-swiper .swiper-button-prev {
+        width: 35px;
+        height: 35px;
+        margin-top: -17.5px;
+    }
+    
+    .gallery-swiper .swiper-button-next::after,
+    .gallery-swiper .swiper-button-prev::after {
+        font-size: 14px;
+    }
+    
+    .gallery-photo {
+        height: 250px;
+    }
+    
+    .rsvp-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+    
+    .stat-item {
+        padding: 1.5rem 0.8rem;
+    }
+    
+    .stat-count {
+        font-size: 2.2rem;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+    }
+    
+    /* RSVP Form Mobile Styles */
+    .rsvp-form {
+        padding: 2rem 1rem;
+        margin: 0 0.5rem;
+        width: calc(100% - 1rem);
+        box-sizing: border-box;
+    }
+    
+    .rsvp-section {
+        padding: 3rem 0;
+        overflow-x: hidden;
+    }
+    
+    .rsvp-section .container {
+        padding: 0 1rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .rsvp-section h2 {
+        font-size: 2rem;
+    }
+    
+    .rsvp-section p {
+        font-size: 1rem;
+        padding: 0 0.5rem;
+    }
+    
+    .form-group label {
+        font-size: 0.95rem;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .submit-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    
+    /* Wishes Mobile Styles */
+    .wishes-display {
+        margin-top: 2rem;
+        padding: 1rem;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .wishes-display h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+    
+    /* Mobile scroll indicator adjustment */
+    .wishes-display::after {
+        bottom: -25px;
+        font-size: 0.7rem;
+        padding: 6px 12px;
+    }
+    
+    .wishes-list {
+        max-height: 300px;
+        padding-right: 8px;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        /* Mobile scroll fixes */
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        overflow-y: auto;
+        overflow-x: hidden;
+        /* Mobile responsive fixes */
+        min-width: 0; /* Prevents flex item from growing beyond container */
+        flex-shrink: 1; /* Allows shrinking on small screens */
+    }
+    
+    .wishes-list::-webkit-scrollbar {
+        width: 4px;
+    }
+    
+    .wish-item {
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        overflow: hidden;
+        /* Mobile text optimization */
+        line-height: 1.4;
+        font-size: 0.9rem;
+        /* Prevent horizontal expansion */
+        min-width: 0;
+        flex-shrink: 1;
+    }
+    
+    .wish-item:hover {
+        transform: translateX(3px);
+    }
+    
+    .wish-name {
+        font-size: 1rem;
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+    
+    .wish-message {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+    
+    /* Wishes Container */
+    .wishes-container {
+        margin-top: 3rem;
+        padding: 0 1rem;
+    }
+    
+    .wish-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .wish-name {
+        font-size: 1rem;
+    }
+    
+    .wish-item {
+        padding: 1rem;
+    }
+    
+    /* Music Player Mobile Styles */
+    .music-player {
+        top: 10px;
+        right: 10px;
+        gap: 6px;
+        max-width: calc(100vw - 20px);
+    }
+    
+    .music-toggle {
+        width: 42px;
+        height: 42px;
+        font-size: 1rem;
+    }
+    
+    .volume-control {
+        padding: 6px 8px;
+        right: 0;
+        border-radius: 20px;
+    }
+    
+    .volume-slider {
+        width: 50px;
+    }
+    
+    .volume-icon {
+        font-size: 0.8rem;
+    }
+    
+    
+    /* Countdown Section Mobile Styles */
+    .countdown-section {
+        min-height: 100vh; /* Full height for better appearance */
+        background-attachment: scroll; /* Better performance on mobile */
+        padding: 2rem 0;
+    }
+    
+    .countdown-content {
+        padding: 0 1rem;
+    }
+    
+    .countdown-names {
+        font-size: 3rem; /* Smaller for mobile */
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+    
+    .countdown-subtitle {
+        font-size: 1rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.8rem;
+    }
+    
+    .countdown-text {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        letter-spacing: 1px;
+    }
+    
+    .countdown-timer {
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+        max-width: 100%;
+        padding: 0 1rem;
+        justify-content: center;
+        flex-wrap: nowrap;
+    }
+    
+    .countdown-box {
+        padding: 0.8rem 0.4rem;
+        min-width: 60px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        flex-shrink: 0;
+    }
+    
+    .countdown-timer .countdown-number {
+        font-size: 1.4rem;
+        margin-bottom: 0.2rem;
+        line-height: 1;
+    }
+    
+    .countdown-timer .countdown-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.5px;
+        line-height: 1;
+    }
+
+    /* Better spacing for mobile */
+    .our-wedding .container,
+    .couple-section .container,
+    .love-story .container,
+    .thank-you .container {
+        padding: 0 1.5rem;
+    }
+}
+
+/* Loading Animation */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 1s ease-out;
+}
+
+.page-loader.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-spinner {
+    width: 70px;
+    height: 70px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 2rem;
+}
+
+.loader-text {
+    font-size: 1.3rem;
+    color: var(--primary-gold);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Floating heart animation */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    color: rgba(212, 175, 55, 0.7);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Enhanced gallery hover effects */
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(212, 175, 55, 0.8), rgba(139, 115, 85, 0.8));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.gallery-item:hover::before {
+    opacity: 1;
+}
+
+.gallery-item::after {
+    content: '👁';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* Music control button */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.music-control:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+.music-control.playing {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+/* Enhanced button hover effects */
+.btn-elegant, .btn-map, .btn-stream, .btn-gift, .btn-submit {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-elegant::before,
+.btn-map::before,
+.btn-stream::before,
+.btn-gift::before,
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-elegant:hover::before,
+.btn-map:hover::before,
+.btn-stream:hover::before,
+.btn-gift:hover::before,
+.btn-submit:hover::before {
+    left: 100%;
+}
+
+/* Typewriter effect for main title */
+.typewriter {
+    overflow: hidden;
+    border-right: .15em solid var(--primary-color);
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .15em;
+    animation: 
+        typing 3.5s steps(30, end),
+        blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--primary-color); }
+}
+
+/* Countdown timer styles */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.countdown-item {
+    text-align: center;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    min-width: 100px;
+}
+
+.countdown-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+}
+
+.countdown-label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Modal styles for gallery */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.modal-nav.prev {
+    left: -60px;
+}
+
+.modal-nav.next {
+    right: -60px;
+}
+
+/* Message animation */
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-item {
+    animation: messageSlideIn 0.5s ease-out;
+    background: white;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--primary-color);
+}
+
+.message-name {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.message-text {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.message-date {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 0.5rem;
+}
+
+/* Loading animation improvements */
+.loading-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+}
+
+.loading-spinner:after {
+    content: " ";
+    display: block;
+    width: 32px;
+    height: 32px;
+    margin: 4px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    border-color: var(--primary-color) transparent var(--primary-color) transparent;
+    animation: loading-spin 1.2s linear infinite;
+}
+
+@keyframes loading-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive enhancements */
+@media (max-width: 576px) {
+    .countdown-container {
+        gap: 1rem;
+    }
+    
+    .countdown-item {
+        padding: 1rem;
+        min-width: 80px;
+    }
+    
+    .countdown-number {
+        font-size: 2rem;
+    }
+    
+    .music-control {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .modal-nav {
+        font-size: 1.5rem;
+        padding: 0.5rem;
+    }
+    
+    .modal-nav.prev {
+        left: -50px;
+    }
+    
+    .modal-nav.next {
+        right: -50px;
+    }
+}
+
+/* CRITICAL SCROLLING FIX - Must be at end to override everything */
+@media (min-width: 701px) {
+    /* Force scrolling capability on desktop - NUCLEAR OPTION */
+    html {
+        overflow-y: scroll !important;
+        overflow-x: hidden !important;
+        height: auto !important;
+        position: static !important;
+    }
+    
+    /* Body scrolling fix - ABSOLUTE OVERRIDE */
+    body:not(.cover-active),
+    body.invitation-opened {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        position: static !important;
+        height: auto !important;
+        min-height: 100vh !important;
+    }
+    
+    /* Force remove cover-active effects after invitation opens */
+    body:not(:has(.cover-invitation:not(.hidden))) {
+        overflow: visible !important;
+        position: static !important;
+        height: auto !important;
+    }
+    
+    /* Wedding content must not block scrolling */
+    .wedding-content,
+    .wedding-content.active,
+    .container,
+    .wedding-section {
+        position: relative !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+}
+
+/* Extra Small Mobile (max-width: 375px) */
+@media (max-width: 375px) {
+    /* Mobile container fix */
+    .container {
+        padding: 0 0.5rem;
+        overflow-x: hidden;
+    }
+    
+    /* Wishes Extra Small Mobile */
+    .wishes-display {
+        margin-top: 1.5rem;
+        padding: 0.8rem 0.5rem;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    
+    .wishes-display h3 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        line-height: 1.2;
+    }
+    
+    /* Extra small mobile scroll indicator */
+    .wishes-display::after {
+        bottom: -20px;
+        font-size: 0.65rem;
+        padding: 5px 10px;
+    }
+    
+    .wishes-list {
+        max-height: 250px;
+        padding-right: 6px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        /* Mobile scroll optimization */
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .wishes-list::-webkit-scrollbar {
+        width: 3px;
+    }
+    
+    .wish-item {
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        overflow: hidden;
+        font-size: 0.85rem;
+    }
+    
+    .wish-item:hover {
+        transform: translateX(2px);
+    }
+    
+    .wish-name {
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        line-height: 1.1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .wish-message {
+        font-size: 0.8rem;
+        line-height: 1.3;
+        overflow: hidden;
+    }
+}
+
+/* Ultra Small Mobile (max-width: 320px) */
+@media (max-width: 320px) {
+    /* Ultra mobile container fix */
+    .container {
+        padding: 0 0.25rem;
+        overflow-x: hidden;
+    }
+    
+    /* Wishes Ultra Small Mobile */
+    .wishes-display {
+        margin-top: 1rem;
+        padding: 0.5rem;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    
+    .wishes-display h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    /* Ultra small mobile scroll indicator */
+    .wishes-display::after {
+        bottom: -18px;
+        font-size: 0.6rem;
+        padding: 4px 8px;
+        max-width: 90%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .wishes-list {
+        max-height: 220px;
+        padding-right: 5px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        /* Ultra mobile scroll optimization */
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .wishes-list::-webkit-scrollbar {
+        width: 2px;
+    }
+    
+    .wish-item {
+        padding: 8px;
+        margin-bottom: 6px;
+        border-radius: 6px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        overflow: hidden;
+        font-size: 0.8rem;
+    }
+    
+    .wish-item:hover {
+        transform: translateX(1px);
+    }
+    
+    .wish-name {
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    .wish-message {
+        font-size: 0.75rem;
+        line-height: 1.2;
+        overflow: hidden;
+    }
+}
+
+/* EMERGENCY SCROLLING AND OVERFLOW FIXES - MUST BE AT END */
+/* Force wishes list to scroll properly and prevent overflow */
+.wishes-list {
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--primary-color) transparent !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    /* Force contain layout */
+    contain: layout !important;
+    /* Prevent flex/grid issues */
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+}
+
+/* Force wish items to stay in container */
+.wish-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    word-break: break-word !important;
+    /* Prevent any expansion */
+    flex-shrink: 1 !important;
+    display: block !important;
+}
+
+/* Force text content to wrap properly */
+.wish-item h4,
+.wish-item p,
+.wish-name,
+.wish-message {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    white-space: pre-wrap !important;
+    box-sizing: border-box !important;
+}
+
+/* Mobile specific emergency fixes */
+@media (max-width: 768px) {
+    .wishes-section {
+        overflow: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    .wishes-container,
+    .wishes-display {
+        overflow: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 15px 10px !important;
+    }
+    
+    .wishes-list {
+        max-height: 300px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 8px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    .wish-item {
+        width: calc(100% - 10px) !important;
+        max-width: calc(100% - 10px) !important;
+        margin: 0 0 10px 0 !important;
+        padding: 12px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        display: block !important;
+    }
+    
+    .wish-item h4,
+    .wish-item p {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        word-break: break-word !important;
+        hyphens: auto !important;
+    }
+}
+
+/* Ultra emergency fix for smallest screens */
+@media (max-width: 480px) {
+    .wishes-list {
+        max-height: 250px !important;
+        padding: 5px !important;
+    }
+    
+    .wish-item {
+        width: calc(100% - 5px) !important;
+        max-width: calc(100% - 5px) !important;
+        padding: 10px !important;
+        font-size: 0.85rem !important;
+    }
+}

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .warning { background: #fff3cd; color: #856404; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 12px; max-height: 200px; }
+        .form-group { margin: 10px 0; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Final API Diagnosis</h1>
+        
+        <div class="test-section">
+            <h3>1. API Availability Test</h3>
+            <button onclick="testAllAPIs()">Test All API Endpoints</button>
+            <div id="apiResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. RSVP Submission Test</h3>
+            <div class="form-group">
+                <label>Nama:</label>
+                <input type="text" id="testName" value="Final Test User">
+            </div>
+            <div class="form-group">
+                <label>Kehadiran:</label>
+                <select id="testAttendance">
+                    <option value="hadir">Akan Hadir</option>
+                    <option value="tidak-hadir">Tidak Dapat Hadir</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Jumlah Tamu:</label>
+                <select id="testCount">
+                    <option value="1">1 Orang</option>
+                    <option value="2">2 Orang</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Ucapan:</label>
+                <textarea id="testMessage" rows="3">Selamat menempuh hidup baru! Semoga langgeng dan bahagia selalu. Final test message.</textarea>
+            </div>
+            <button onclick="testSubmission()">Test Submit RSVP</button>
+            <div id="submitResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. Load Wishes Test</h3>
+            <button onclick="testLoadWishes()">Test Load Wishes</button>
+            <div id="wishesResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. Summary & Recommendations</h3>
+            <div id="summary"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_ENDPOINTS = [
+            'https://amirindah.lovestoblog.com/api/rsvp_handler_fixed.php',
+            'https://amirindah.lovestoblog.com/api/rsvp_handler_simple.php',
+            'https://amirindah.lovestoblog.com/api/rsvp_handler.php'
+        ];
+        
+        let testResults = {
+            apiAvailability: {},
+            submitSuccess: false,
+            wishesSuccess: false,
+            workingAPI: null
+        };
+        
+        function addResult(containerId, message, type = 'info', data = null) {
+            const container = document.getElementById(containerId);
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = `
+                <strong>${message}</strong>
+                ${data ? `<pre>${typeof data === 'string' ? data : JSON.stringify(data, null, 2)}</pre>` : ''}
+            `;
+            container.appendChild(div);
+        }
+        
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+        
+        async function testAPI(url, action = '') {
+            try {
+                const fullUrl = action ? `${url}?action=${action}` : url;
+                const response = await fetch(fullUrl, {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'omit'
+                });
+                
+                const contentType = response.headers.get('content-type') || '';
+                
+                if (contentType.includes('application/json')) {
+                    const data = await response.json();
+                    return { success: true, data, status: response.status, contentType };
+                } else if (contentType.includes('text/html')) {
+                    const text = await response.text();
+                    const isProtected = text.includes('aes.js') || text.includes('toNumbers');
+                    return { 
+                        success: false, 
+                        error: isProtected ? 'JavaScript Protection Detected' : 'HTML Response', 
+                        status: response.status, 
+                        contentType,
+                        protected: isProtected
+                    };
+                } else {
+                    return { 
+                        success: false, 
+                        error: 'Unknown Content Type', 
+                        status: response.status, 
+                        contentType 
+                    };
+                }
+            } catch (error) {
+                return { success: false, error: error.message, status: 'Network Error' };
+            }
+        }
+        
+        async function testAllAPIs() {
+            clearResults('apiResults');
+            addResult('apiResults', 'Testing API endpoints...', 'info');
+            
+            for (let api of API_ENDPOINTS) {
+                const apiName = api.split('/').pop();
+                addResult('apiResults', `Testing: ${apiName}`, 'info');
+                
+                // Test basic endpoint
+                const basicTest = await testAPI(api);
+                testResults.apiAvailability[api] = basicTest;
+                
+                if (basicTest.success) {
+                    addResult('apiResults', `✅ ${apiName} - Working`, 'success', basicTest.data);
+                    if (!testResults.workingAPI) {
+                        testResults.workingAPI = api;
+                    }
+                } else if (basicTest.protected) {
+                    addResult('apiResults', `🛡️ ${apiName} - Protected by JavaScript`, 'warning');
+                } else {
+                    addResult('apiResults', `❌ ${apiName} - ${basicTest.error}`, 'error');
+                }
+                
+                // Test get_wishes action
+                const wishesTest = await testAPI(api, 'get_wishes');
+                if (wishesTest.success) {
+                    addResult('apiResults', `✅ ${apiName} - get_wishes working`, 'success');
+                } else {
+                    addResult('apiResults', `❌ ${apiName} - get_wishes failed: ${wishesTest.error}`, 'error');
+                }
+            }
+            
+            updateSummary();
+        }
+        
+        async function testSubmission() {
+            clearResults('submitResults');
+            
+            const testData = {
+                guest_name: document.getElementById('testName').value,
+                attendance: document.getElementById('testAttendance').value,
+                guest_count: parseInt(document.getElementById('testCount').value),
+                wish_message: document.getElementById('testMessage').value
+            };
+            
+            addResult('submitResults', 'Testing RSVP submission...', 'info');
+            addResult('submitResults', 'Test Data:', 'info', testData);
+            
+            for (let api of API_ENDPOINTS) {
+                const apiName = api.split('/').pop();
+                addResult('submitResults', `Trying: ${apiName}`, 'info');
+                
+                try {
+                    const response = await fetch(`${api}?action=submit_rsvp`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(testData),
+                        credentials: 'omit'
+                    });
+                    
+                    const contentType = response.headers.get('content-type') || '';
+                    
+                    if (contentType.includes('application/json')) {
+                        const result = await response.json();
+                        if (result.success) {
+                            addResult('submitResults', `🎉 ${apiName} - SUBMISSION SUCCESS!`, 'success', result);
+                            testResults.submitSuccess = true;
+                            testResults.workingAPI = api;
+                            updateSummary();
+                            return;
+                        } else {
+                            addResult('submitResults', `❌ ${apiName} - API Error: ${result.error || result.message}`, 'error', result);
+                        }
+                    } else {
+                        addResult('submitResults', `🛡️ ${apiName} - Protected/Invalid Response`, 'warning');
+                    }
+                } catch (error) {
+                    addResult('submitResults', `❌ ${apiName} - Network Error: ${error.message}`, 'error');
+                }
+            }
+            
+            addResult('submitResults', '❌ All APIs failed for submission', 'error');
+            updateSummary();
+        }
+        
+        async function testLoadWishes() {
+            clearResults('wishesResults');
+            addResult('wishesResults', 'Testing load wishes...', 'info');
+            
+            for (let api of API_ENDPOINTS) {
+                const apiName = api.split('/').pop();
+                
+                try {
+                    const response = await fetch(`${api}?action=get_wishes&page=1&limit=5`);
+                    const contentType = response.headers.get('content-type') || '';
+                    
+                    if (contentType.includes('application/json')) {
+                        const result = await response.json();
+                        if (result.success) {
+                            const wishCount = result.data?.wishes?.length || 0;
+                            addResult('wishesResults', `✅ ${apiName} - Found ${wishCount} wishes`, 'success', result);
+                            testResults.wishesSuccess = true;
+                            if (!testResults.workingAPI) {
+                                testResults.workingAPI = api;
+                            }
+                            updateSummary();
+                            return;
+                        } else {
+                            addResult('wishesResults', `❌ ${apiName} - API Error: ${result.error || result.message}`, 'error');
+                        }
+                    } else {
+                        addResult('wishesResults', `🛡️ ${apiName} - Protected/Invalid Response`, 'warning');
+                    }
+                } catch (error) {
+                    addResult('wishesResults', `❌ ${apiName} - Network Error: ${error.message}`, 'error');
+                }
+            }
+            
+            addResult('wishesResults', '❌ All APIs failed for loading wishes', 'error');
+            updateSummary();
+        }
+        
+        function updateSummary() {
+            const summary = document.getElementById('summary');
+            summary.innerHTML = '';
+            
+            if (testResults.workingAPI) {
+                addResult('summary', `✅ Working API Found: ${testResults.workingAPI.split('/').pop()}`, 'success');
+            } else {
+                addResult('summary', '❌ No working API found', 'error');
+            }
+            
+            if (testResults.submitSuccess) {
+                addResult('summary', '✅ RSVP Submission: Working', 'success');
+            } else {
+                addResult('summary', '❌ RSVP Submission: Failed', 'error');
+            }
+            
+            if (testResults.wishesSuccess) {
+                addResult('summary', '✅ Load Wishes: Working', 'success');
+            } else {
+                addResult('summary', '❌ Load Wishes: Failed', 'error');
+            }
+            
+            // Recommendations
+            if (!testResults.submitSuccess) {
+                addResult('summary', '💡 Recommendation: Check if API files are uploaded correctly to the server', 'warning');
+                addResult('summary', '💡 Alternative: Use local PHP server or different hosting provider', 'warning');
+            }
+            
+            if (testResults.workingAPI) {
+                addResult('summary', `💡 Use this API in your main code: ${testResults.workingAPI}`, 'info');
+            }
+        }
+        
+        // Auto-start tests
+        window.onload = () => {
+            setTimeout(testAllAPIs, 1000);
+        };
+    </script>
+</body>
+</html>

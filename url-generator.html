@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator URL Personal - Undangan Digital</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #8B7355, #DAA520);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #8B7355;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin: 20px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #8B7355;
+        }
+        input[type="text"], input[type="url"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #DAA520;
+        }
+        .btn {
+            background: linear-gradient(135deg, #8B7355, #DAA520);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .result-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+        }
+        .url-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .url-text {
+            flex: 1;
+            word-break: break-all;
+            margin-right: 10px;
+        }
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .copy-btn:hover {
+            background: #218838;
+        }
+        .guest-name {
+            font-weight: bold;
+            color: #8B7355;
+        }
+        textarea {
+            height: 200px;
+            font-family: monospace;
+            resize: vertical;
+        }
+        .stats {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .template-section {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .whatsapp-template, .email-template {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #e0e0e0;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Generator URL Personal Undangan Digital</h1>
+        <p style="text-align: center; color: #666;">Tool untuk membuat URL personal undangan dalam jumlah banyak</p>
+        
+        <!-- Base URL Settings -->
+        <div class="form-group">
+            <label for="baseUrl">🌐 URL Dasar Undangan:</label>
+            <input type="url" id="baseUrl" value="https://amirindah.lovestoblog.com/index.html" placeholder="https://domain-anda.com/index.html">
+        </div>
+
+        <!-- Single URL Generator -->
+        <div class="result-section">
+            <h3>🎯 Generator URL Tunggal</h3>
+            <div class="form-group">
+                <label for="singleGuest">Nama Tamu:</label>
+                <input type="text" id="singleGuest" placeholder="Contoh: Budi Santoso">
+            </div>
+            <button class="btn" onclick="generateSingleUrl()">Generate URL</button>
+            <div id="singleResult"></div>
+        </div>
+
+        <!-- Bulk URL Generator -->
+        <div class="result-section">
+            <h3>📋 Generator URL Massal</h3>
+            <div class="form-group">
+                <label for="guestList">Daftar Nama Tamu (satu nama per baris):</label>
+                <textarea id="guestList" placeholder="Budi Santoso
+Siti Nurhaliza
+Dr. Ahmad Rahman, S.H.
+Keluarga Besar Wijaya
+Ibu Ani dan Keluarga
+Bapak Drs. Suharto, M.Si."></textarea>
+            </div>
+            <button class="btn" onclick="generateBulkUrls()">Generate Semua URL</button>
+            <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+            
+            <div id="bulkStats" class="stats" style="display: none;"></div>
+            <div id="bulkResult"></div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="result-section" id="exportSection" style="display: none;">
+            <h3>📤 Export Hasil</h3>
+            <button class="btn" onclick="exportToCSV()">📊 Export ke CSV</button>
+            <button class="btn" onclick="exportToText()">📄 Export ke Text</button>
+            <button class="btn" onclick="copyAllUrls()">📋 Copy Semua URL</button>
+        </div>
+
+        <!-- Message Templates -->
+        <div class="template-section" id="templateSection" style="display: none;">
+            <h3>💬 Template Pesan</h3>
+            
+            <h4>📱 Template WhatsApp:</h4>
+            <div class="whatsapp-template" id="whatsappTemplate"></div>
+            <button class="copy-btn" onclick="copyTemplate('whatsapp')">Copy Template WA</button>
+
+            <h4>📧 Template Email:</h4>
+            <div class="email-template" id="emailTemplate"></div>
+            <button class="copy-btn" onclick="copyTemplate('email')">Copy Template Email</button>
+        </div>
+    </div>
+
+    <script>
+
+        let generatedUrls = [];
+
+        function encodeGuestName(name) {
+            return encodeURIComponent(name.trim());
+        }
+
+        function generateSingleUrl() {
+            const baseUrl = document.getElementById('baseUrl').value;
+            const guestName = document.getElementById('singleGuest').value;
+            
+            if (!baseUrl || !guestName) {
+                alert('Mohon lengkapi URL dasar dan nama tamu');
+                return;
+            }
+
+            const encodedName = encodeGuestName(guestName);
+            const fullUrl = `${baseUrl}?nama=${encodedName}`;
+            lastGeneratedUrl = fullUrl;
+            
+            const resultDiv = document.getElementById('singleResult');
+            resultDiv.innerHTML = `
+                <div class="url-item">
+                    <div>
+                        <div class="guest-name">${guestName}</div>
+                        <div class="url-text">${fullUrl}</div>
+                    </div>
+                    <div>
+                        <button class="copy-btn" onclick="copyToClipboard('${fullUrl}', this)">Copy</button>
+                        <button class="copy-btn" onclick="testUrl('${fullUrl}')" style="background: #007bff;">Test</button>
+                    </div>
+                </div>
+            `;
+            // Generate templates with this URL
+            generateMessageTemplates(fullUrl);
+        }
+
+        function generateBulkUrls() {
+            const baseUrl = document.getElementById('baseUrl').value;
+            const guestList = document.getElementById('guestList').value;
+            
+            if (!baseUrl || !guestList) {
+                alert('Mohon lengkapi URL dasar dan daftar nama tamu');
+                return;
+            }
+
+            const names = guestList.split('\n').filter(name => name.trim() !== '');
+            generatedUrls = [];
+            
+            let resultHtml = '';
+            names.forEach((name, index) => {
+                const trimmedName = name.trim();
+                const encodedName = encodeGuestName(trimmedName);
+                const fullUrl = `${baseUrl}?nama=${encodedName}`;
+                generatedUrls.push({
+                    name: trimmedName,
+                    url: fullUrl
+                });
+                resultHtml += `
+                    <div class="url-item">
+                        <div>
+                            <div class="guest-name">${trimmedName}</div>
+                            <div class="url-text">${fullUrl}</div>
+                        </div>
+                        <div>
+                            <button class="copy-btn" onclick="copyToClipboard('${fullUrl}', this)">Copy</button>
+                            <button class="copy-btn" onclick="testUrl('${fullUrl}')" style="background: #007bff;">Test</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('bulkResult').innerHTML = resultHtml;
+            // Show statistics
+            const statsDiv = document.getElementById('bulkStats');
+            statsDiv.style.display = 'block';
+            statsDiv.innerHTML = `
+                <strong>📊 Statistik:</strong><br>
+                Total tamu: ${names.length} | 
+                URL berhasil dibuat: ${generatedUrls.length}
+            `;
+            // Show export options
+            document.getElementById('exportSection').style.display = 'block';
+            // Generate templates dengan URL tamu pertama jika ada
+            generateMessageTemplates(generatedUrls.length > 0 ? generatedUrls[0].url : '');
+        }
+
+        function generateMessageTemplates(url) {
+            url = url || '[URL_UNDANGAN]';
+            const whatsappTemplate = `Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Bismillahirrahmanirrahim
+
+Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+*Amir & Indah*
+📅 Jum'at, 10 Oktober 2025
+
+Klik link berikut untuk membuka undangan digital:
+            ${url}
+
+Mohon konfirmasi kehadiran melalui undangan digital tersebut.
+
+Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu berkenan hadir dan memberikan doa restu.
+
+Jazakumullahu khairan
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+Amir & Indah`;
+
+            const emailTemplate = `Subject: Undangan Pernikahan Amir & Indah - 10 Oktober 2025
+
+Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Yang terhormat [NAMA_TAMU],
+
+Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+Amir Rahman, S.T.
+&
+Indah, S.Kom.
+
+📅 Hari/Tanggal: Jum'at, 10 Oktober 2025
+🕘 Akad Nikah: 09.00 WIB
+🍽️ Walimatul 'Urs: 13.00 WIB
+📍 Tempat: Gedung Balai Diponegoro, Semarang
+
+Silakan klik link berikut untuk membuka undangan digital:
+            ${url}
+
+Melalui undangan digital tersebut, Bapak/Ibu dapat:
+• Melihat detail acara lengkap
+• Mengkonfirmasi kehadiran (RSVP)
+• Memberikan ucapan dan doa
+• Melihat lokasi acara
+
+Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu berkenan hadir dan memberikan doa restu kepada kami.
+
+Jazakumullahu khairan
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+Hormat kami,
+Amir & Indah
+beserta keluarga`;
+
+            document.getElementById('whatsappTemplate').textContent = whatsappTemplate;
+            document.getElementById('emailTemplate').textContent = emailTemplate;
+            document.getElementById('templateSection').style.display = 'block';
+        }
+
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✓ Copied';
+                button.style.background = '#28a745';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '#28a745';
+                }, 2000);
+            }).catch(err => {
+                alert('Gagal menyalin ke clipboard: ' + err);
+            });
+        }
+
+        function testUrl(url) {
+            if (confirm('Buka URL untuk testing?')) {
+                window.open(url, '_blank');
+            }
+        }
+
+        function copyTemplate(type) {
+            const template = document.getElementById(type + 'Template').textContent;
+            navigator.clipboard.writeText(template).then(() => {
+                alert('Template berhasil disalin ke clipboard!');
+            }).catch(err => {
+                alert('Gagal menyalin template: ' + err);
+            });
+        }
+
+        function exportToCSV() {
+            if (generatedUrls.length === 0) {
+                alert('Belum ada URL yang dibuat');
+                return;
+            }
+
+            let csvContent = "No,Nama Tamu,URL Personal\n";
+            generatedUrls.forEach((item, index) => {
+                csvContent += `${index + 1},"${item.name}","${item.url}"\n`;
+            });
+
+            downloadFile(csvContent, 'daftar-undangan-personal.csv', 'text/csv');
+        }
+
+        function exportToText() {
+            if (generatedUrls.length === 0) {
+                alert('Belum ada URL yang dibuat');
+                return;
+            }
+
+            let textContent = "DAFTAR URL UNDANGAN PERSONAL\n";
+            textContent += "Generated: " + new Date().toLocaleString() + "\n\n";
+            
+            generatedUrls.forEach((item, index) => {
+                textContent += `${index + 1}. ${item.name}\n   ${item.url}\n\n`;
+            });
+
+            downloadFile(textContent, 'daftar-undangan-personal.txt', 'text/plain');
+        }
+
+        function copyAllUrls() {
+            if (generatedUrls.length === 0) {
+                alert('Belum ada URL yang dibuat');
+                return;
+            }
+
+            const allUrls = generatedUrls.map(item => `${item.name}: ${item.url}`).join('\n');
+            navigator.clipboard.writeText(allUrls).then(() => {
+                alert(`${generatedUrls.length} URL berhasil disalin ke clipboard!`);
+            }).catch(err => {
+                alert('Gagal menyalin ke clipboard: ' + err);
+            });
+        }
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type: type });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function clearAll() {
+            if (confirm('Hapus semua data yang telah dibuat?')) {
+                document.getElementById('guestList').value = '';
+                document.getElementById('bulkResult').innerHTML = '';
+                document.getElementById('bulkStats').style.display = 'none';
+                document.getElementById('exportSection').style.display = 'none';
+                document.getElementById('templateSection').style.display = 'none';
+                generatedUrls = [];
+            }
+        }
+
+        // Auto-save base URL to localStorage
+        document.getElementById('baseUrl').addEventListener('change', function() {
+            localStorage.setItem('wedding-invitation-base-url', this.value);
+        });
+
+        // Load saved base URL
+        window.addEventListener('load', function() {
+            const savedUrl = localStorage.getItem('wedding-invitation-base-url');
+            if (savedUrl) {
+                document.getElementById('baseUrl').value = savedUrl;
+            }
+        });
+    </script>
+</body>
+</html>
